@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Verificador do BIP</title>
+</head>
+<body style="background:#090412;color:white;font-family:Arial;padding:20px">
+<h2>Verificador de ícone - BIP</h2>
+<img id="icon" src="512x512.png" width="150">
+<pre id="result">Verificando...</pre>
+
+<script>
+fetch("512x512.png")
+.then(async response => {
+  const blob = await response.blob();
+  const img = document.getElementById("icon");
+
+  document.getElementById("result").textContent =
+    "Status: " + response.status +
+    "\nContent-Type: " + response.headers.get("content-type") +
+    "\nTamanho: " + blob.size + " bytes" +
+    "\nFormato: " + blob.type;
+
+  img.onload = () => {
+    document.getElementById("result").textContent +=
+      "\nDimensões: " + img.naturalWidth + " x " + img.naturalHeight;
+  };
+})
+.catch(error => {
+  document.getElementById("result").textContent = error.toString();
+});
+</script>
+</body>
+</html>
