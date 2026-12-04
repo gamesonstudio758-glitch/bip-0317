@@ -1,34 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Verificador do BIP</title>
+<title>Verificador BIP</title>
 </head>
 <body style="background:#090412;color:white;font-family:Arial;padding:20px">
 <h2>Verificador de ícone - BIP</h2>
-<img id="icon" src="512x512.png" width="150">
+<img id="icon" src="512x512.png" style="max-width:200px">
 <pre id="result">Verificando...</pre>
 
 <script>
-fetch("512x512.png")
-.then(async response => {
-  const blob = await response.blob();
-  const img = document.getElementById("icon");
+const img = document.getElementById("icon");
+const result = document.getElementById("result");
 
-  document.getElementById("result").textContent =
+img.onload = async () => {
+  const response = await fetch("512x512.png");
+  const blob = await response.blob();
+
+  result.textContent =
     "Status: " + response.status +
     "\nContent-Type: " + response.headers.get("content-type") +
     "\nTamanho: " + blob.size + " bytes" +
-    "\nFormato: " + blob.type;
+    "\nDimensões: " + img.naturalWidth + " x " + img.naturalHeight;
+};
 
-  img.onload = () => {
-    document.getElementById("result").textContent +=
-      "\nDimensões: " + img.naturalWidth + " x " + img.naturalHeight;
-  };
-})
-.catch(error => {
-  document.getElementById("result").textContent = error.toString();
-});
+img.onerror = () => {
+  result.textContent = "Erro ao carregar a imagem.";
+};
 </script>
 </body>
 </html>
