@@ -7,7 +7,7 @@
 </head>
 <body style="background:#090412;color:white;font-family:Arial;padding:20px">
 <h2>Verificador de ícone - BIP</h2>
-<img id="icon" src="512x512.png" style="max-width:200px">
+<img id="icon" src="512-clean.png" style="max-width:200px">
 <pre id="result">Verificando...</pre>
 
 <script>
@@ -15,7 +15,7 @@ const img = document.getElementById("icon");
 const result = document.getElementById("result");
 
 img.onload = async () => {
-  const response = await fetch("512x512.png");
+  const response = await fetch("512-clean.png");
   const blob = await response.blob();
 
   result.textContent =
