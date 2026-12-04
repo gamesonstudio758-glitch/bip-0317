@@ -1,0 +1,27 @@
+
+{
+  "id": "/",
+  "name": "BIP: O Abraço das 03:17",
+  "short_name": "BIP 03:17",
+  "description": "Jogo indie de terror e suspense",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#090412",
+  "theme_color": "#090412",
+  "icons": [
+    {
+      "src": "512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
