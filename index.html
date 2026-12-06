@@ -705,6 +705,24 @@ const UI={stack:[],on:0,prev:null,
  hide(){while(this.stack.length)this.close()},
  show(t,txt,btns,paper,key){this.open({title:t,body:_(txt),btns:(btns||[]).map(([l,f])=>[l,f]),kind:paper?'paper':''})},
  top(){return this.stack[this.stack.length-1]}};
+ 
+document.addEventListener('keydown', async e => {
+    if (e.key === 'F11') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        try {
+            if (!document.fullscreenElement) {
+                await document.documentElement.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
+        } catch (err) {
+            console.warn('Não foi possível ativar a tela cheia:', err);
+        }
+    }
+}, true);
+
 addEventListener('keydown',e=>{if(!UI.on||In.rebind)return;const t=UI.top(),c=canon(e.code);
  if(t.o.onkey&&t.o.onkey(e))return;
  if(t.o.kind==='paper'&&(c==='KeyE'||e.code==='Space'||e.code==='Enter')){e.preventDefault();UI.close();In.p={}}});
